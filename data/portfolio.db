@@ -1,0 +1,18 @@
+import sqlite3
+
+conn = sqlite3.connect("data/portfolio.db")
+
+cursor = conn.cursor()
+
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS holdings(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    symbol TEXT,
+    quantity REAL,
+    asset_type TEXT
+)
+""")
+
+conn.commit()
+
+print("Database Created")
