@@ -1,11 +1,20 @@
-from services.portfolio_service import PortfolioService
+from agents.portfolio_agent import PortfolioAgent
 
-service = PortfolioService()
+agent = PortfolioAgent()
 
-service.add_holding({
-    "symbol": "TCS",
-    "quantity": 10,
-    "asset_type": "INDIAN_STOCK"
-})
+print("Portfolio Agent Started!")
+print("Type 'exit' to quit.\n")
 
-print(service.get_all_holdings())
+while True:
+
+    message = input("You: ")
+
+    if message.lower() == "exit":
+        print("Goodbye!")
+        break
+
+    response = agent.chat(message)
+
+    print("\nBot:")
+    print(response)
+    print()
